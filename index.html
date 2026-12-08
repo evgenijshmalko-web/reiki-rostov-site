@@ -2049,6 +2049,19 @@ h1, h2, h3, h4, .hero-title, .section-title, .brand-title, .degree-title, .ios-m
     var modal = document.getElementById('leadModal');
     if (!modal) return;
 
+    // Reset previous success banner if modal is opened again
+    var prevSuccess = modal.querySelector('.dr-form-success');
+    if (prevSuccess) prevSuccess.remove();
+    var mForm = modal.querySelector('.modal-form');
+    if (mForm) {
+      mForm.style.display = '';
+      var mBtn = mForm.querySelector('button[type="submit"]');
+      if (mBtn) {
+        mBtn.disabled = false;
+        mBtn.innerHTML = 'Отправить заявку на обучение';
+      }
+    }
+
     var matchedCard = findCardBySearch(serviceTitle);
     if (matchedCard) {
       selectModalCard(matchedCard);
@@ -2103,7 +2116,14 @@ h1, h2, h3, h4, .hero-title, .section-title, .brand-title, .degree-title, .ios-m
       '<p style="font-size:0.85rem;color:#849187;margin:0 0 14px 0;">Ирина свяжется с вами в выбранное время.</p>' +
       (isModal ? '<button type="button" class="btn btn-primary" onclick="closeModal()" style="padding:10px 24px;font-size:0.9rem;border-radius:999px;cursor:pointer;">Закрыть окно</button>' : '') +
     '</div>';
-    formEl.innerHTML = successHtml;
+    var oldBox = formEl.parentNode ? formEl.parentNode.querySelector('.dr-form-success') : null;
+    if (oldBox) oldBox.remove();
+    var wrap = document.createElement('div');
+    wrap.className = 'dr-form-success';
+    wrap.innerHTML = successHtml;
+    formEl.style.display = 'none';
+    formEl.reset();
+    formEl.parentNode.insertBefore(wrap, formEl.nextSibling);
   }
 
   /* 7. Russian Phone Mask & Strict Digit Restriction */
@@ -2390,41 +2410,50 @@ h1, h2, h3, h4, .hero-title, .section-title, .brand-title, .degree-title, .ios-m
       utmText = localStorage.getItem('reiki_rostov_utm') || '';
     } catch (err) {}
 
-    // Email delivery via FormSubmit.co (no Telegram redirects!)
-    fetch('https://formsubmit.co/ajax/ira-uv@mail.ru', {
+    // Direct RU-accessible email delivery to ira-uv@mail.ru (no Telegram redirects, 10s timeout)
+    var usp = new URLSearchParams();
+    usp.set('formservices[]', '935c02611a81097ee049a397ac9a7fbd');
+    usp.set('Name', cleanName);
+    usp.set('Phone', formattedPhone);
+    usp.set('Service', serviceVal);
+    usp.set('Time', timeVal);
+    usp.set('Source', sourceVal + (utmText ? ' | ' + utmText : ''));
+    usp.set('tildaspec-projectid', '49091209');
+    usp.set('tildaspec-pageid', '313511109');
+    usp.set('tildaspec-formname', 'Заявка с сайта reiki-rostov.ru: ' + serviceVal);
+    usp.set('tildaspec-referer', window.location.href || 'https://reiki-rostov.ru/');
+
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 10000) : null;
+
+    fetch('https://forms.tildacdn.com/procces/', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: 'Новая заявка с reiki-rostov.ru: ' + serviceVal,
-        _captcha: 'false',
-        _template: 'table',
-        Сайт: 'reiki-rostov.ru',
-        Имя: cleanName,
-        Телефон: formattedPhone,
-        Направление: serviceVal,
-        Удобное_время: timeVal,
-        Источник: sourceVal,
-        Метки_трафика: utmText || 'Прямой переход'
-      })
+      signal: ctrl ? ctrl.signal : undefined,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+      body: usp.toString()
     }).then(function(res) {
-      return res.json().catch(function() { return { success: true }; });
-    }).then(function() {
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json().catch(function() { return { message: 'OK' }; });
+    }).then(function(data) {
+      if (data && data.error) throw new Error(data.error);
       showFormSuccess(form, cleanName, serviceVal, sourceVal);
-      if (formType === 'modal') {
-        setTimeout(function() {
-          closeModal();
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = origText;
-          }
-        }, 2600);
-      }
-    }).catch(function() {
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = origText;
       }
-      alert('Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз.');
+      if (formType === 'modal') {
+        setTimeout(function() {
+          closeModal();
+        }, 2600);
+      }
+    }).catch(function() {
+      if (timer) clearTimeout(timer);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = origText;
+      }
+      alert('Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз или напишите на ira-uv@mail.ru.');
     });
 
     return false;
