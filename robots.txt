@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Host: https://reiki-rostov.ru
+Sitemap: https://reiki-rostov.ru/sitemap.xml
+# LLMs: https://reiki-rostov.ru/llms.txt
