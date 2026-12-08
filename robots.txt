@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 
-Host: https://reiki-rostov.ru
+User-agent: Yandex
+Allow: /
+
 Sitemap: https://reiki-rostov.ru/sitemap.xml
-# LLMs: https://reiki-rostov.ru/llms.txt
+Host: https://reiki-rostov.ru
