@@ -716,12 +716,20 @@ h1, h2, h3, h4, .hero-title, .section-title, .brand-title, .degree-title, .ios-m
 </style>
 <!-- Yandex.Metrika counter (114964625) -->
 <script type="text/javascript">
-  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-  m[i].l=1*new Date();
-  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-  ym(114964625, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+  (function(){
+    try {
+      if (localStorage.getItem('cookie_consent_v2') === '0' || localStorage.getItem('dr_cookie_consent_v3') === 'rejected') {
+        window['disableYaCounter114964625'] = true;
+        return;
+      }
+    } catch(e) {}
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(114964625, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+  })();
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114964625" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
@@ -1542,7 +1550,7 @@ h1, h2, h3, h4, .hero-title, .section-title, .brand-title, .degree-title, .ios-m
               <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 0.8rem; color: var(--ios-label-secondary); line-height: 1.5;">
                 <input type="checkbox" id="privacyConsent" name="Consent" required aria-label="Согласие на обработку персональных данных" style="width: 18px; height: 18px; accent-color: var(--ios-mint); margin-top: 2px; flex-shrink: 0;">
                 <span>
-                  Даю согласие на обработку персональных данных в соответствии с <a href="javascript:void(0)" onclick="openPrivacyModal()" style="color: var(--ios-amber); text-decoration: underline; font-weight: 600;">Политикой конфиденциальности</a> (ФЗ-152). Конфиденциально.
+                  Даю <a href="/soglasie" target="_blank" rel="noopener noreferrer" style="color: var(--ios-amber); text-decoration: underline; font-weight: 600;">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--ios-amber); text-decoration: underline; font-weight: 600;">Политикой конфиденциальности</a> (152-ФЗ РФ).
                 </span>
               </label>
             </div>
@@ -1567,22 +1575,29 @@ h1, h2, h3, h4, .hero-title, .section-title, .brand-title, .degree-title, .ios-m
     <div>
       <div style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--ios-pine);">Ирина Шмалько · Мастер Рэйки</div>
       <div style="font-size: 0.85rem; color: var(--ios-label-secondary); margin-top: 4px;">Камерная онлайн-школа Рэйки Усуи Шики Риохо · <a href="mailto:ira-uv@mail.ru" style="color: var(--ios-pine); text-decoration: underline;">ira-uv@mail.ru</a></div>
+      <div style="font-size: 0.78rem; color: var(--ios-label-secondary); margin-top: 8px; line-height: 1.5;">
+        Оператор ПДн: ИП Шмалько Евгений Валерьевич · ИНН 235802333713 · ОГРНИП 316236100057584<br>
+        Юр. адрес (ЕГРИП): 353620, Краснодарский край, Щербиновский р-н, ст-ца Старощербиновская, ул. Энгельса, д. 135
+      </div>
     </div>
     <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; font-size: 0.9rem;">
-      <a href="https://reikish.ru/" target="_blank" rel="noopener noreferrer" style="color: var(--ios-pine); text-decoration: none; font-weight: 600;">Основной сайт reiki-rostov.ru</a>
+      <a href="https://reikish.ru/" target="_blank" rel="noopener noreferrer" style="color: var(--ios-pine); text-decoration: none; font-weight: 600;">Основной сайт reikish.ru</a>
       <a href="https://reikish.ru/distantsionnyy-seans-reiki" target="_blank" rel="noopener noreferrer" style="color: var(--ios-pine); text-decoration: none; font-weight: 600;">Дистанционные сеансы</a>
       <a href="https://reikish.ru/blog" target="_blank" rel="noopener noreferrer" style="color: var(--ios-pine); text-decoration: none; font-weight: 600;">Блог (130 статей)</a>
       <a href="https://t.me/lifereiki" target="_blank" rel="noopener noreferrer" style="color: var(--ios-mint); text-decoration: none; font-weight: 600;">Telegram-канал @lifereiki</a>
       <a href="https://vk.ru/reikish_ru" target="_blank" rel="noopener noreferrer" style="color: var(--ios-mint); text-decoration: none; font-weight: 600;">ВКонтакте</a>
       <a href="https://t.me/IRINACHMALKO?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%98%D1%80%D0%B8%D0%BD%D0%B0!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B2%20%D1%88%D0%BA%D0%BE%D0%BB%D0%B5%20%D0%A0%D1%8D%D0%B9%D0%BA%D0%B8." target="_blank" style="color: var(--ios-pine); text-decoration: none;" rel="noopener noreferrer">Чат @IRINACHMALKO</a>
-      <a href="javascript:void(0)" onclick="openPrivacyModal()" style="color: var(--ios-label-secondary); text-decoration: underline;">Политика конфиденциальности (152-ФЗ)</a>
-      <a href="javascript:void(0)" onclick="openOfferModal()" style="color: var(--ios-label-secondary); text-decoration: underline;">Публичная оферта</a>
+      <a href="/privacy" style="color: var(--ios-label-secondary); text-decoration: underline;">Политика конфиденциальности (152-ФЗ)</a>
+      <a href="/soglasie" style="color: var(--ios-label-secondary); text-decoration: underline;">Согласие на обработку ПДн</a>
       <a href="javascript:void(0)" onclick="openCookieSettings()" style="color: var(--ios-label-secondary); text-decoration: underline;">Настройки cookie</a>
     </div>
   </div>
   <div class="container" style="margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(28, 43, 36, 0.08);">
-    <p style="font-size: 0.78rem; color: var(--ios-label-secondary); line-height: 1.55; margin: 0;">
+    <p style="font-size: 0.78rem; color: var(--ios-label-secondary); line-height: 1.55; margin: 0 0 8px;">
       <strong>Важная информация (ФЗ №323):</strong> традиционная система Рэйки Усуи Шики Риохо, Атма Крия Йога, звуковые и ароматические практики относятся к духовным и оздоровительным практикам гармонизации состояния. Они не являются медицинской услугой, не ставят диагнозы и не заменяют консультацию и лечение у лечащего врача.
+    </p>
+    <p style="font-size: 0.76rem; color: var(--ios-label-secondary); line-height: 1.5; margin: 0;">
+      Информация на сайте носит справочный характер и не является публичной офертой (ч. 2 ст. 437 ГК РФ).
     </p>
   </div>
 </footer>
@@ -1712,7 +1727,7 @@ h1, h2, h3, h4, .hero-title, .section-title, .brand-title, .degree-title, .ios-m
         <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 0.76rem; color: var(--ios-label-secondary); line-height: 1.45;">
           <input type="checkbox" id="mConsent" name="Consent" required aria-label="Согласие на обработку персональных данных" style="width: 16px; height: 16px; accent-color: var(--ios-mint); margin-top: 2px; flex-shrink: 0;">
           <span>
-            Даю согласие на обработку персональных данных в соответствии с <a href="javascript:void(0)" onclick="openPrivacyModal()" style="color: var(--ios-amber); text-decoration: underline; font-weight: 600;">Политикой конфиденциальности</a> (ФЗ-152 РФ).
+            Даю <a href="/soglasie" target="_blank" rel="noopener noreferrer" style="color: var(--ios-amber); text-decoration: underline; font-weight: 600;">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="/privacy" target="_blank" rel="noopener noreferrer" style="color: var(--ios-amber); text-decoration: underline; font-weight: 600;">Политикой конфиденциальности</a> (152-ФЗ РФ).
           </span>
         </label>
       </div>
@@ -1803,7 +1818,7 @@ h1, h2, h3, h4, .hero-title, .section-title, .brand-title, .degree-title, .ios-m
     <span>🍪</span> Файлы cookie и безопасность данных
   </div>
   <div style="font-size:0.84rem; line-height:1.45; color:var(--ios-label-secondary); margin-bottom:12px;">
-    Мы используем файлы cookie и сервис веб-аналитики «Яндекс.Метрика» (ООО «ЯНДЕКС») для корректной работы сайта и улучшения сервиса. Нажимая «Принять», вы даёте согласие на обработку cookie и аналитических данных в соответствии с <a href="javascript:void(0)" onclick="openPrivacyModal()" style="color:var(--ios-amber); text-decoration:underline; font-weight:600;">Политикой конфиденциальности</a> (152-ФЗ). Вы можете отказаться от аналитики, нажав «Отклонить».
+    Мы используем файлы cookie и сервис веб-аналитики «Яндекс.Метрика» (ООО «ЯНДЕКС») для корректной работы сайта и улучшения сервиса. Нажимая «Принять», вы даёте согласие на обработку cookie и аналитических данных в соответствии с <a href="/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--ios-amber); text-decoration:underline; font-weight:600;">Политикой конфиденциальности</a> и <a href="/soglasie" target="_blank" rel="noopener noreferrer" style="color:var(--ios-amber); text-decoration:underline; font-weight:600;">Согласием на обработку ПДн</a> (152-ФЗ). Вы можете отказаться от аналитики, нажав «Отклонить».
   </div>
   <div style="display:flex; gap:10px; align-items:center;">
     <button type="button" id="drCookieAccept" onclick="acceptCookies()" class="btn btn-primary" style="padding:8px 18px; font-size:0.84rem; flex:1; border-radius:999px; cursor:pointer;">Принять</button>
@@ -2288,14 +2303,14 @@ h1, h2, h3, h4, .hero-title, .section-title, .brand-title, .degree-title, .ios-m
 
   function acceptCookies() {
     try {
-      localStorage.setItem('cookie_consent_v2', '1');
+      localStorage.setItem('cookie_consent_v2', '1'); localStorage.setItem('dr_cookie_consent_v3', 'accepted');
     } catch(e) {}
     closeCookieBanner();
   }
 
   function rejectCookies() {
     try {
-      localStorage.setItem('cookie_consent_v2', '0');
+      localStorage.setItem('cookie_consent_v2', '0'); localStorage.setItem('dr_cookie_consent_v3', 'rejected'); window['disableYaCounter114964625'] = true;
     } catch(e) {}
     closeCookieBanner();
   }
