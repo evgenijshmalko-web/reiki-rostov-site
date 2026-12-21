@@ -2435,33 +2435,38 @@ h1, h2, h3, h4, .hero-title, .section-title, .brand-title, .degree-title, .ios-m
       utmText = localStorage.getItem('reiki_rostov_utm') || '';
     } catch (err) {}
 
-    // Direct RU-accessible email delivery to ira-uv@mail.ru (no Telegram redirects, 10s timeout)
-    var usp = new URLSearchParams();
-    usp.set('formservices[]', '935c02611a81097ee049a397ac9a7fbd');
-    usp.set('Name', cleanName);
-    usp.set('Phone', formattedPhone);
-    usp.set('Service', serviceVal);
-    usp.set('Time', timeVal);
-    usp.set('Source', sourceVal + (utmText ? ' | ' + utmText : ''));
-    usp.set('tildaspec-projectid', '49091209');
-    usp.set('tildaspec-pageid', '313511109');
-    usp.set('tildaspec-formname', 'Заявка с сайта reiki-rostov.ru: ' + serviceVal);
-    usp.set('tildaspec-referer', window.location.href || 'https://reiki-rostov.ru/');
+    // Same-origin Vercel Serverless Function (/api/lead -> Web3Forms -> ira-uv@mail.ru)
+    var payload = {
+      Name: cleanName,
+      Phone: formattedPhone,
+      Service: serviceVal,
+      Time: timeVal,
+      Source: sourceVal + (utmText ? ' | ' + utmText : ''),
+      Consent: true,
+      PageUrl: window.location.href || 'https://reiki-rostov.ru/',
+      company: ''
+    };
 
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 10000) : null;
+    var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 12000) : null;
 
-    fetch('https://forms.tildacdn.com/procces/', {
+    fetch('/api/lead', {
       method: 'POST',
       signal: ctrl ? ctrl.signal : undefined,
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-      body: usp.toString()
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
     }).then(function(res) {
       if (timer) clearTimeout(timer);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json().catch(function() { return { message: 'OK' }; });
-    }).then(function(data) {
-      if (data && data.error) throw new Error(data.error);
+      return res.json().catch(function() { return {}; }).then(function(data) {
+        if (!res.ok || !data || !data.ok) {
+          throw new Error((data && data.error) ? data.error : ('HTTP ' + res.status));
+        }
+        return data;
+      });
+    }).then(function() {
       showFormSuccess(form, cleanName, serviceVal, sourceVal);
       if (submitBtn) {
         submitBtn.disabled = false;
@@ -2472,13 +2477,16 @@ h1, h2, h3, h4, .hero-title, .section-title, .brand-title, .degree-title, .ios-m
           closeModal();
         }, 2600);
       }
-    }).catch(function() {
+    }).catch(function(err) {
       if (timer) clearTimeout(timer);
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = origText;
       }
-      alert('Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз или напишите на ira-uv@mail.ru.');
+      var msg = (err && err.message && err.message.indexOf('WEB3FORMS') === -1)
+        ? err.message
+        : 'Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз или напишите на ira-uv@mail.ru.';
+      alert(msg);
     });
 
     return false;
